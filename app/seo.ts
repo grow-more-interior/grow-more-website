@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const siteConfig = {
   name: "Grow More Interior",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.growmoreinterior.com",
-  phone: "+9779802364638",
+  phone: "+9779840801600",
   email: "info@growmoreinterior.com",
   address: "Uttar Dhoka, Kathmandu, Nepal",
   latitude: 27.7172,

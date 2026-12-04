@@ -33,7 +33,7 @@ export async function POST(request: Request) {
   const name = field("name"), phone = field("phone"), email = field("email").toLowerCase(), message = field("message"), space = field("space"), formId = field("form_id");
   if (name.length < 2 || name.length > 100 || !/^\+?[\d\s()-]{7,25}$/.test(phone) || phone.replace(/\D/g, "").length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 || message.length > 3000 || space.length > 100 || !["popup", "enquiry"].includes(formId)) return failure("Please check your name, phone, email and message.", 400);
   const { LEAD_WEBHOOK_URL, LEAD_WEBHOOK_TOKEN, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = process.env;
-  if (!LEAD_WEBHOOK_URL || !LEAD_WEBHOOK_TOKEN || !UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) return failure("Enquiries are temporarily unavailable. Please call +9779802364638.", 503);
+  if (!LEAD_WEBHOOK_URL || !LEAD_WEBHOOK_TOKEN || !UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN) return failure("Enquiries are temporarily unavailable. Please call +9779840801600.", 503);
   try {
     if (new URL(LEAD_WEBHOOK_URL).protocol !== "https:" || new URL(UPSTASH_REDIS_REST_URL).protocol !== "https:") throw new Error("HTTPS required");
     // Shared atomic rate limit survives serverless cold starts. Vercel overwrites x-real-ip.
@@ -57,5 +57,5 @@ export async function POST(request: Request) {
     });
     if (!delivery.ok) throw new Error("Delivery failed");
     return Response.json({ success: true, lead_id: leadId });
-  } catch { return failure("We could not confirm your enquiry. Please try again or call +9779802364638.", 502); }
+  } catch { return failure("We could not confirm your enquiry. Please try again or call +9779840801600.", 502); }
 }

@@ -6,7 +6,7 @@ const source = ts.transpileModule(readFileSync(new URL('../app/api/lead/route.ts
 const { POST } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 const originalFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = originalFetch; for (const key of ['LEAD_WEBHOOK_URL','LEAD_WEBHOOK_TOKEN','UPSTASH_REDIS_REST_URL','UPSTASH_REDIS_REST_TOKEN']) delete process.env[key]; });
-const valid = { name: 'Test Person', phone: '+9779802364638', email: 'test@example.com', message: 'Kitchen consultation', form_id: 'popup' };
+const valid = { name: 'Test Person', phone: '+9779840801600', email: 'test@example.com', message: 'Kitchen consultation', form_id: 'popup' };
 const request = (body = valid, origin = 'https://www.growmoreinterior.com') => new Request('https://www.growmoreinterior.com/api/lead', { method: 'POST', headers: { origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 function configure() { Object.assign(process.env, { LEAD_WEBHOOK_URL: 'https://leads.example.com', LEAD_WEBHOOK_TOKEN: 'test', UPSTASH_REDIS_REST_URL: 'https://redis.example.com', UPSTASH_REDIS_REST_TOKEN: 'test' }); }
 test('rejects foreign origin, honeypot and malformed fields', async () => {

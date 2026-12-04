@@ -103,8 +103,8 @@ export const leaders = [
 ];
 
 export const dealers = [
-  ["Kathmandu Design Studio", "Uttar Dhoka, Kathmandu", "+977-9802364638", "10:00 AM-7:00 PM"],
-  ["Corporate Office", "Lal Durbar One, Durbar Marg, Kathmandu", "+977-9802364638", "10:00 AM-6:00 PM"],
+  ["Kathmandu Design Studio", "Uttar Dhoka, Kathmandu", "+977-9840801600", "10:00 AM-7:00 PM"],
+  ["Corporate Office", "Lal Durbar One, Durbar Marg, Kathmandu", "+977-9840801600", "10:00 AM-6:00 PM"],
   ["Bespoke Furniture Studio", "Gulariya Nagarpalika-8, Bardiya", "+977-9802364639", "10:00 AM-6:00 PM"],
   ["Rupandehi Design Studio", "Tillotama, Rupandehi", "", "9:00 AM-5:00 PM"],
   ["Lalitpur Design Studio", "Mahalaxmisthan, Lalitpur", "", "9:00 AM-5:00 PM"],

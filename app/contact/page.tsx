@@ -26,7 +26,7 @@ export default function ContactPage() {
           </div>
           <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-bold text-[#1a1614]">Talk to Us</h2>
-            <p className="mt-3 text-sm leading-7 text-gray-600"><a className="font-bold text-[#C9A84C]" href="tel:+9779802364638">+977-9802364638</a><br /><a className="font-bold text-[#C9A84C]" href="mailto:info@growmoreinterior.com">info@growmoreinterior.com</a></p>
+            <p className="mt-3 text-sm leading-7 text-gray-600"><a className="font-bold text-[#C9A84C]" href="tel:+9779840801600">+977-9840801600</a><br /><a className="font-bold text-[#C9A84C]" href="mailto:info@growmoreinterior.com">info@growmoreinterior.com</a></p>
           </div>
         </div>
         <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">

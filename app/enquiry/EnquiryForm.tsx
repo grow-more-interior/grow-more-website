@@ -34,7 +34,7 @@ export default function EnquiryForm({ formId = "enquiry", onSuccess }: { formId?
       onSuccess?.();
       router.push("/thank-you");
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Could not send your enquiry. Please call +9779802364638.");
+      setError(error instanceof Error ? error.message : "Could not send your enquiry. Please call +9779840801600.");
       submitting.current = false; setPending(false);
     }
   }

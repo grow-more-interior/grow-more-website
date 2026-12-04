@@ -13,6 +13,7 @@ export const metadata = createMetadata({
 export default function AboutPage() {
   return (
     <main className="bg-[#f7f4ee]">
+      
       <PageHero
         eyebrow="About Us"
         title="World-class designs, crafted locally in Nepal."

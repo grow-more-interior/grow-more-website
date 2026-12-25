@@ -37,7 +37,7 @@ export default function CTASection() {
             transition={{ duration: 0.7 }}
             className="text-primary tracking-[0.3em] text-xs uppercase mb-4 font-medium"
           >
-            Ready to transform your space?
+            Free 3D design
           </motion.p>
 
           <motion.h2
@@ -48,7 +48,7 @@ export default function CTASection() {
             className="font-serif text-white leading-tight max-w-2xl font-normal mb-10"
             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
           >
-            When we create spaces, we strive for the finest quality.
+            Get a free design and quote
           </motion.h2>
 
           <motion.div
@@ -62,14 +62,14 @@ export default function CTASection() {
               href="/projects"
               className="btn-gold group"
             >
-              Explore Portfolio
+              See all projects
               <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link
-              href="/contact"
+              href="/enquiry"
               className="flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full hover:bg-white/20 transition-all duration-300 text-xs uppercase tracking-widest font-medium"
             >
-              Book Consultation
+              Send enquiry
             </Link>
           </motion.div>
         </div>

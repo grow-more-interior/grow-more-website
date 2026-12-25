@@ -1,40 +1,7 @@
 "use client";
 
-const items = [
-  "Interior Design",
-  "★",
-  "Luxury Residential",
-  "★",
-  "Commercial Spaces",
-  "★",
-  "Custom Furniture",
-  "★",
-  "Space Planning",
-  "★",
-  "Bespoke Design",
-  "★",
-  "Since 2012",
-  "★",
-  "250+ Projects",
-  "★",
-  // duplicate for seamless loop
-  "Interior Design",
-  "★",
-  "Luxury Residential",
-  "★",
-  "Commercial Spaces",
-  "★",
-  "Custom Furniture",
-  "★",
-  "Space Planning",
-  "★",
-  "Bespoke Design",
-  "★",
-  "Since 2012",
-  "★",
-  "250+ Projects",
-  "★",
-];
+const labels = ["Modular kitchens", "Full home interiors", "Wardrobes", "False ceilings", "Office and shop interiors", "Free 3D design", "250+ projects completed", "Kathmandu, Lalitpur, Bhaktapur"];
+const items = [...labels, ...labels].flatMap(label => [label, "★"]);
 
 export default function StatsTicker() {
   return (

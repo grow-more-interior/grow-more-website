@@ -1,58 +1,17 @@
 export const projects = [
   {
-    id: 1,
-    title: "Penthouse Horizon",
-    category: "Residential",
-    location: "New York, NY",
-    year: "2025",
-    image: "/hero_living_room.webp",
+    id: "3bhk-apartment-kathmandu",
+    title: "3BHK apartment in Kathmandu",
+    category: "Full homes",
+    location: "Kathmandu Valley",
+    scope: "Modular kitchen, wardrobes, TV unit and false ceiling",
+    image: "/interiors/living.webp",
   },
-  {
-    id: 2,
-    title: "The Noir Club",
-    category: "Commercial",
-    location: "Chicago, IL",
-    year: "2025",
-    image: "/bg/Grow More Interior Team Background.webp",
-  },
-  {
-    id: 3,
-    title: "Villa Aurelia",
-    category: "Luxury",
-    location: "Milan, Italy",
-    year: "2024",
-    image: "/hero-bg.webp",
-  },
-  {
-    id: 4,
-    title: "Zen Retreat",
-    category: "Residential",
-    location: "Kyoto, Japan",
-    year: "2024",
-    image: "/bg/Grow More Interior Hero Background.webp",
-  },
-  {
-    id: 5,
-    title: "Elysian Store",
-    category: "Commercial",
-    location: "Paris, France",
-    year: "2024",
-    image: "/Grow More Interior Background.webp",
-  },
-  {
-    id: 6,
-    title: "Opulence Manor",
-    category: "Luxury",
-    location: "London, UK",
-    year: "2023",
-    image: "/reference/reference-vintage-studio.jpg",
-  },
-  {
-    id: 7,
-    title: "Celestial Office",
-    category: "Commercial",
-    location: "San Francisco, CA",
-    year: "",
-    image: "/reference/reference-studio-desk.jpg",
-  },
+  { id: "modular-kitchen", title: "Modular kitchen", category: "Kitchens", image: "/interiors/kitchen.webp" },
+  { id: "wardrobes", title: "Wardrobe design", category: "Wardrobes", image: "/interiors/wardrobe.webp" },
+  { id: "office-fit-out", title: "Office and shop interiors", category: "Offices and shops", image: "/interiors/office.webp" },
 ];
+
+export function projectLink(id: string) {
+  return id === "3bhk-apartment-kathmandu" ? `/projects/${id}` : `/services/${id}`;
+}

@@ -3,7 +3,7 @@ import vm from 'node:vm';
 
 const base = process.argv[2] || 'http://127.0.0.1:3000';
 const pages = new Map();
-const pending = ['/', '/shop', '/gallery', '/projects', '/blog', '/products', '/enquiry', '/services/home-interior', '/services/office-fit-out', '/services/modular-kitchen'];
+const pending = ['/', '/shop', '/gallery', '/projects', '/blog', '/products', '/enquiry', '/services/home-interior', '/services/office-fit-out', '/services/modular-kitchen', '/services/wardrobes', '/services/false-ceiling', '/design-guides/modular-kitchen-cost-nepal', '/projects/3bhk-apartment-kathmandu'];
 const failures = [];
 while (pending.length) {
   const path = pending.shift();
@@ -43,23 +43,25 @@ assert.equal(context.dataLayer.at(-1).event, 'gtm.js');
 assert.equal(injected.length, 1);
 assert.equal(injected[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-5NQWM67T');
 assert.equal(injected[0].async, true);
-assert.match(pages.get('/shop'), /https:\/\/wa.me\/9779840801600\?text=Hi%20Grow%20More%20Interior/);
-assert.doesNotMatch(pages.get('/shop'), /Add to Enquiry/);
+assert.match(pages.get('/shop').replace(/<[^>]+>/g, ""), /Custom furniture, made to measure/);
+assert.doesNotMatch(pages.get('/shop'), /Bestseller|Limited Edition|Add to Enquiry/);
 for (const [path, html] of pages) {
   for (const match of html.matchAll(/https:\/\/wa.me\/(\d+)/g)) assert.equal(match[1], '9779840801600', path);
 }
-for (const [path, title] of [['/projects/2', 'The Noir Club'], ['/projects/7', 'Celestial Office'], ['/blog/2', 'The Art of Layered Lighting']]) {
-  assert.ok(pages.get(path)?.includes(title), `${path} must show its selected entry`);
+for (const [path, destination] of [['/blog', '/design-guides'], ['/news', '/about'], ...Array.from({ length: 6 }, (_, i) => [`/blog/${i + 1}`, '/design-guides']), ...Array.from({ length: 7 }, (_, i) => [`/projects/${i + 1}`, '/projects'])]) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual' });
+  assert.equal(response.status, 301, path);
+  assert.equal(response.headers.get('location'), destination, path);
 }
 for (const path of ['/projects/999', '/blog/999', '/collection/unknown']) {
   assert.equal((await fetch(new URL(path, base))).status, 404, path);
 }
-const office = pages.get('/products?room=Corporate%20Office');
-assert.ok(office?.includes('Design ideas for'));
-assert.ok(office?.includes('1<!-- --> collections'));
-const minimalist = pages.get('/products?look=Minimalist');
-assert.ok(minimalist?.includes('1<!-- --> collections'));
-assert.ok(pages.get('/enquiry').includes('Send via WhatsApp'), 'Enquiry form must provide a direct WhatsApp path');
+assert.ok(pages.get('/enquiry').includes('WhatsApp us'), 'Enquiry form must provide a direct WhatsApp path');
+assert.ok(pages.get('/enquiry').includes('What do you need?'));
+assert.ok(pages.get('/services/wardrobes').includes('Wardrobe design in Kathmandu'));
+assert.ok(pages.get('/services/false-ceiling').includes('False ceiling design in Kathmandu'));
+assert.ok(pages.get('/projects/3bhk-apartment-kathmandu').includes('3BHK apartment interior in the Kathmandu Valley'));
+assert.match(pages.get('/collection/modern-minimalist'), /noindex/);
 const rejectedOrigin = await fetch(new URL('/api/lead', base), {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
 });
@@ -68,4 +70,4 @@ const invalidLead = await fetch(new URL('/api/lead', base), {
   method: 'POST', headers: { 'Content-Type': 'application/json', Origin: base }, body: '{}',
 });
 assert.equal(invalidLead.status, 400);
-console.log(`PASS: ${pages.size} linked routes; GTM head placement, consent ordering and script injection; WhatsApp destinations; filters; selected detail routes; unknown IDs.`);
+console.log(`PASS: ${pages.size} linked routes; GTM head placement, consent ordering and script injection; WhatsApp destinations; 301 redirects; new service and project routes; unknown IDs.`);

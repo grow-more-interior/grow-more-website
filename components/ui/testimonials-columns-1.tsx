@@ -39,7 +39,7 @@ export const TestimonialsColumn = (props: {
                   key={`${index}-${i}`}
                 >
                   <p className="text-muted-foreground font-light text-sm leading-relaxed mb-6">
-                    &quot;{text}&quot;
+                    {text}
                   </p>
                   <div className="flex items-center gap-3">
                     <div className="relative h-10 w-10 shrink-0">

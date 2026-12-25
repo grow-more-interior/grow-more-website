@@ -74,8 +74,8 @@ export default function Tracking() {
   return (
     <>
       <div className="fixed bottom-0 inset-x-0 z-[100] flex justify-center gap-8 bg-[#1a1614] p-3 text-white md:hidden">
-        <a href="tel:+9779840801600" className="font-semibold">Call us</a>
-        <a href="https://wa.me/9779840801600" className="font-semibold">WhatsApp</a>
+        <a href="tel:+9779840801600" className="font-semibold">Call</a>
+        <a href="https://wa.me/9779840801600?text=Hi%2C%20I%27d%20like%20a%20free%20quote%20for%20my%20interior%20project." className="font-semibold">WhatsApp</a>
       </div>
 
       <button

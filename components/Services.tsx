@@ -4,50 +4,13 @@ import { Paintbrush, Key, Map, Sofa, Building2, Lightbulb } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-const services = [
-  {
-    icon: Paintbrush,
-    title: "Interior Design",
-    description:
-      "From concept to completion, we craft stunning interiors that embody luxury, comfort, and functionality, tailored exquisitely to your lifestyle.",
-    tag: "Residential & Commercial",
-  },
-  {
-    icon: Key,
-    title: "Turnkey Solutions",
-    description:
-      "We handle every aspect of your project, including civil, electrical, plumbing, and final styling, so you move into your dream space without the hassle.",
-    tag: "End-to-End",
-  },
-  {
-    icon: Map,
-    title: "Space Planning",
-    description:
-      "Optimising your space for flow and function. We provide strategic layouts that maximise both the utility and aesthetic appeal of your property.",
-    tag: "Architecture",
-  },
-  {
-    icon: Sofa,
-    title: "Custom Furniture",
-    description:
-      "Bespoke furniture pieces designed and crafted to fit seamlessly into your space, using the finest materials and expert artisanship.",
-    tag: "Craftsmanship",
-  },
-  {
-    icon: Building2,
-    title: "Commercial Design",
-    description:
-      "Hotels, restaurants, offices and retail spaces get commercial environments that drive engagement, embody brand values, and leave lasting impressions.",
-    tag: "B2B",
-  },
-  {
-    icon: Lightbulb,
-    title: "Lighting Design",
-    description:
-      "Layered ambient, task, and accent lighting systems that transform the mood of any room and showcase your interior at its absolute finest.",
-    tag: "Ambiance",
-  },
-];
+import { serviceCards } from "@/app/data/rewrite";
+
+const icons = [Paintbrush, Key, Map, Lightbulb, Building2, Sofa];
+const tags = ["Kitchens", "Apartments and houses", "Storage", "Lighting", "Commercial", "Workshop"];
+const services = serviceCards.map(([title, description, href], i) => ({
+  title, description, href, icon: icons[i], tag: tags[i],
+}));
 
 export default function Services() {
   return (
@@ -70,14 +33,14 @@ export default function Services() {
               style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
             >
               Our{" "}
-              <span className="text-gradient-gold">Expertise</span>
+              <span className="text-gradient-gold">services</span>
             </h2>
           </div>
           <Link
-            href="/about"
+            href="/products"
             className="text-muted-foreground hover:text-primary transition-colors tracking-widest text-xs uppercase border-b border-border hover:border-primary pb-1 font-light whitespace-nowrap"
           >
-            Learn More About Us
+            All services
           </Link>
         </div>
 
@@ -106,7 +69,7 @@ export default function Services() {
                 className="font-serif text-foreground mb-3 font-normal group-hover:text-primary transition-colors duration-300"
                 style={{ fontSize: "clamp(1.2rem, 2vw, 1.5rem)" }}
               >
-                {service.title}
+                <Link href={service.href}>{service.title}</Link>
               </h3>
               <p className="text-muted-foreground font-light leading-relaxed text-sm">
                 {service.description}

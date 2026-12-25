@@ -4,37 +4,13 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
 const steps = [
-  {
-    number: "01",
-    title: "Discovery Call",
-    description:
-      "We begin with an in-depth consultation to understand your vision, lifestyle, budget, and timeline. No cookie-cutter templates, every project starts with listening.",
-  },
-  {
-    number: "02",
-    title: "Concept & Design",
-    description:
-      "Our designers create mood boards, 3D renders, and detailed space plans that bring your vision to life before a single wall is touched.",
-  },
-  {
-    number: "03",
-    title: "Material Selection",
-    description:
-      "We guide you through curated selections of finishes, fabrics, fixtures, and furniture from our global network of premium suppliers.",
-  },
-  {
-    number: "04",
-    title: "Execution",
-    description:
-      "Our project managers oversee every craftsman and contractor, ensuring flawless execution to the finest detail, on time and on budget.",
-  },
-  {
-    number: "05",
-    title: "Reveal & Styling",
-    description:
-      "The grand reveal. We style every surface, hang every artwork, and place every cushion so you walk into a space that's completely move-in ready.",
-  },
-];
+  ["Call or send your plan", "Call 984-0801600 or send your floor plan and photos on WhatsApp."],
+  ["Site visit and measurement", "We visit, measure, and talk through how you use the space and what you need to store."],
+  ["Free 3D design and quote", "You get a 3D design and an itemised quote. We revise both until you're happy."],
+  ["Workshop production", "Cabinets, wardrobes and furniture are made in our workshop while site work goes on."],
+  ["Installation", "Our team installs everything. A typical modular kitchen takes 20–25 days. A full home takes 3–4 months."],
+  ["Handover", "We hand over the finished space with care guidance and warranty details, and we stay available for after-sales support."],
+].map(([title, description], index) => ({ number: String(index + 1).padStart(2, "0"), title, description }));
 
 export default function ProcessSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,8 +38,8 @@ export default function ProcessSection() {
             className="font-serif text-foreground font-normal"
             style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
           >
-            Our Design{" "}
-            <span className="text-gradient-gold">Process</span>
+            How a project{" "}
+            <span className="text-gradient-gold">works</span>
           </h2>
         </div>
 

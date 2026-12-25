@@ -17,37 +17,37 @@ const projects = [
   {
     id: "laura",
     category: "living-room",
-    name: "Laura's Living Room",
-    before: "/bg/Grow More Interior Background.webp",
-    after: "/hero_living_room.webp",
+    name: "Warm neutrals",
+    before: "/interiors/warm.webp",
+    after: "/interiors/neutral.webp",
   },
   {
     id: "heather",
     category: "living-room",
-    name: "Heather's Living Room",
-    before: "/reference/reference-studio-desk.jpg",
-    after: "/bg/Grow More Interior Hero Background.webp",
+    name: "Light wood",
+    before: "/interiors/wood.webp",
+    after: "/interiors/wood-detail.webp",
   },
   {
     id: "virginia",
     category: "living-room",
-    name: "Virginia's Living Room",
-    before: "/bg/Pricing Card Background.png",
-    after: "/Grow More Interior Background.webp",
+    name: "Open layout",
+    before: "/interiors/open.webp",
+    after: "/interiors/living.webp",
   },
   {
     id: "veronica",
     category: "living-room",
-    name: "Veronica's Living Room",
-    before: "/bg/Grow More Interior Background.webp",
-    after: "/hero-bg.webp",
+    name: "Accent lighting",
+    before: "/interiors/lamps.webp",
+    after: "/interiors/accent.webp",
   },
   {
     id: "cecily",
     category: "living-room",
-    name: "Cecily's Living Room",
-    before: "/reference/reference-vintage-studio.jpg",
-    after: "/bg/Grow More Interior Team Background.webp",
+    name: "Textured finishes",
+    before: "/interiors/stone.webp",
+    after: "/interiors/textured.webp",
   },
 ];
 
@@ -61,10 +61,10 @@ export default function Feature() {
     <section className="w-full py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 text-center mb-16">
         <h2 className="font-serif text-foreground mb-4 font-normal" style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}>
-          What&apos;s the best that could happen?
+          Explore interior styles
         </h2>
         <p className="text-muted-foreground text-sm uppercase tracking-widest font-light">
-          Explore real client before & afters.
+          Compare two rooms in each style.
         </p>
 
         {/* Categories Pills */}
@@ -126,15 +126,15 @@ export default function Feature() {
             max={100}
             value={sliderPosition}
             onChange={(event) => setSliderPosition(Number(event.target.value))}
-            aria-label="Before and after image comparison"
-            aria-valuetext={`${sliderPosition}% before, ${100 - sliderPosition}% after`}
+            aria-label="Compare two interior styles"
+            aria-valuetext={`${sliderPosition}% first design, ${100 - sliderPosition}% second design`}
             className="absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
           />
           {/* Before Image */}
           <div className="absolute inset-0">
             <Image
               src={activeProject.before}
-              alt="Before"
+              alt={`${activeProject.name}, first design`}
               fill
               className="object-cover"
               sizes="(max-width: 1280px) 100vw, 1280px"
@@ -148,7 +148,7 @@ export default function Feature() {
           >
             <Image
               src={activeProject.after}
-              alt="After"
+              alt={`${activeProject.name}, second design`}
               fill
               className="object-cover"
               sizes="(max-width: 1280px) 100vw, 1280px"
@@ -167,11 +167,11 @@ export default function Feature() {
           >
             <div className="flex items-center text-[10px] tracking-[0.2em] font-light uppercase select-none">
                 <span className="px-6 py-2 text-gray-500 flex items-center gap-2">
-                   <span className="w-1.5 h-1.5 border-l border-b border-gray-400 rotate-45" /> Before
+                   <span className="w-1.5 h-1.5 border-l border-b border-gray-400 rotate-45" /> Style 1
                 </span>
                 <span className="w-px h-4 bg-gray-200" />
                 <span className="px-6 py-2 text-gray-800 flex items-center gap-2">
-                   After <span className="w-1.5 h-1.5 border-r border-t border-gray-900 rotate-45" />
+                   Style 2 <span className="w-1.5 h-1.5 border-r border-t border-gray-900 rotate-45" />
                 </span>
             </div>
           </div>

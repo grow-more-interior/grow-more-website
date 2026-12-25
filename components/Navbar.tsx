@@ -7,15 +7,16 @@ import { collections } from "@/app/data/growmore";
 
 // Design structure matching interior services
 const glazedVitrified = [
-  { name: "Modern Minimalist", href: "/collection/modern-minimalist" },
-  { name: "Neo-Classical", href: "/collection/neo-classical" },
-  { name: "Scandinavian Cozy", href: "/collection/scandinavian-cozy" },
+  { name: "Modular Kitchen", href: "/services/modular-kitchen" },
+  { name: "Full Home Interior", href: "/services/home-interior" },
+  { name: "Wardrobes", href: "/services/wardrobes" },
+  { name: "False Ceiling", href: "/services/false-ceiling" },
 ];
 
 const fullBodyOutdoor = [
-  { name: "Corporate Excellence", href: "/collection/corporate-excellence" },
-  { name: "Retail Luxe", href: "/collection/retail-luxe" },
-  { name: "Industrial Loft", href: "/collection/industrial-loft" },
+  { name: "Office, Shop & Restaurant", href: "/services/office-fit-out" },
+  { name: "Custom furniture", href: "/shop" },
+  { name: "All services", href: "/products" },
 ];
 
 const shopBySpace = [
@@ -218,7 +219,7 @@ export default function Navbar() {
                 className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/about") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                   }`}
               >
-                About Us
+                About
               </Link>
 
               {/* Desktop Mega Menu Trigger */}
@@ -236,7 +237,7 @@ export default function Navbar() {
                   className={`whitespace-nowrap flex items-center gap-1 text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 outline-none ${isActive("/products") || isActive("/collection") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                     }`}
                 >
-                  Our Products
+                  Services
                   <svg
                     className={`w-3 h-3 transition-transform duration-200 ${isMegaMenuOpen ? "rotate-180" : ""}`}
                     viewBox="0 0 24 24"
@@ -260,7 +261,7 @@ export default function Navbar() {
                 >
                   {/* Col 1: Residential Design */}
                   <div>
-                    <h5 className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Residential</h5>
+                    <p className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Residential</p>
                     <div className="flex flex-col space-y-2.5">
                       {glazedVitrified.map((item) => (
                         <Link
@@ -276,7 +277,7 @@ export default function Navbar() {
 
                   {/* Col 2: Commercial Design */}
                   <div>
-                    <h5 className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Commercial</h5>
+                    <p className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Commercial</p>
                     <div className="flex flex-col space-y-2.5">
                       {fullBodyOutdoor.map((item) => (
                         <Link
@@ -292,7 +293,7 @@ export default function Navbar() {
 
                   {/* Col 3: Bespoke Space */}
                   <div>
-                    <h5 className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Bespoke Space</h5>
+                    <p className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Bespoke Space</p>
                     <div className="flex flex-col space-y-2.5">
                       {shopBySpace.map((item) => (
                         <Link
@@ -308,7 +309,7 @@ export default function Navbar() {
 
                   {/* Col 4: Design Style */}
                   <div>
-                    <h5 className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Design Style</h5>
+                    <p className="text-[12px] font-bold text-gray-400 uppercase tracking-widest mb-4">Design Style</p>
                     <div className="flex flex-col space-y-2.5">
                       {shopByLook.map((item) => (
                         <Link
@@ -325,32 +326,32 @@ export default function Navbar() {
               </div>
 
               <Link
-                href="/dealers"
-                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/dealers") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
+                href="/projects"
+                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/projects") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                   }`}
               >
-                Dealer Locator
+                Projects
               </Link>
               <Link
-                href="/news"
-                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/news") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
+                href="/gallery"
+                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/gallery") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                   }`}
               >
-                News &amp; Updates
+                Gallery
               </Link>
               <Link
-                href="/certifications"
-                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/certifications") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
+                href="/design-guides"
+                className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/design-guides") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                   }`}
               >
-                Certifications
+                Guides
               </Link>
               <Link
                 href="/contact"
                 className={`whitespace-nowrap text-[13px] xl:text-[15px] font-semibold tracking-wide transition-all duration-200 relative py-2 ${isActive("/contact") ? "text-[#C9A84C]" : "text-gray-800 hover:text-[#C9A84C]"
                   }`}
               >
-                Contact Us
+                Contact
               </Link>
             </nav>
 
@@ -402,7 +403,7 @@ export default function Navbar() {
                               className="w-12 h-12 object-cover rounded border border-gray-100 flex-shrink-0"
                             />
                             <div className="min-w-0 flex-1 text-left">
-                              <h4 className="text-[13px] font-bold text-gray-800 truncate">{product.name}</h4>
+                              <p className="text-[13px] font-bold text-gray-800 truncate">{product.name}</p>
                               <p className="text-[11px] text-[#C9A84C] font-semibold uppercase tracking-wider">{product.collection?.name}</p>
                               {product.size && <p className="text-[10px] text-gray-500 font-medium">{product.size}</p>}
                             </div>
@@ -442,7 +443,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-11">
             {/* Category Navigation */}
             <nav className="flex items-center space-x-2 xl:space-x-4 flex-nowrap flex-1">
-                <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products">All Designs</Link>
+                <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products">All services</Link>
                 <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products?room=Living%20Room">Living Room</Link>
                 <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products?room=Bedroom">Bedroom</Link>
                 <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products?room=Kitchen">Kitchen</Link>
@@ -455,12 +456,12 @@ export default function Navbar() {
                 <Link className="whitespace-nowrap text-[9.5px] xl:text-[11.5px] font-semibold tracking-wider hover:text-[#C9A84C] transition-colors" href="/products?room=Custom%20Staircase">Custom Staircase</Link>
             </nav>
 
-            {/* Careers Link */}
+            {/* Call 984-0801600 Link */}
             <Link
-              href="/careers"
+              href="tel:+9779840801600"
               className="bg-[#C9A84C] hover:bg-[#a8893c] text-white transition-all duration-300 px-6 h-full flex items-center justify-center text-[11px] xl:text-[12px] font-bold tracking-widest flex-shrink-0"
             >
-              Careers
+              Call 984-0801600
             </Link>
           </div>
         </div>
@@ -551,7 +552,7 @@ export default function Navbar() {
                             className="w-10 h-10 object-cover rounded border border-gray-100 flex-shrink-0"
                           />
                           <div className="min-w-0 flex-1 text-left">
-                            <h4 className="text-xs font-bold text-gray-800 truncate">{product.name}</h4>
+                            <p className="text-xs font-bold text-gray-800 truncate">{product.name}</p>
                             <p className="text-[10px] text-[#C9A84C] font-semibold uppercase tracking-wider">{product.collection?.name}</p>
                           </div>
                         </Link>
@@ -582,7 +583,7 @@ export default function Navbar() {
                 className={`text-base font-semibold transition-colors ${isActive("/about") ? "text-[#C9A84C]" : "text-gray-800"
                   }`}
               >
-                About Us
+                About
               </Link>
 
               {/* Products Accordion on Mobile */}
@@ -592,7 +593,7 @@ export default function Navbar() {
                   onClick={() => setIsMobileProductsOpen(!isMobileProductsOpen)}
                   className="w-full flex items-center justify-between text-base font-semibold text-gray-800 focus:outline-none"
                 >
-                  Our Products
+                  Services
                   <svg
                     className={`w-4 h-4 transition-transform duration-200 ${isMobileProductsOpen ? "rotate-180" : ""}`}
                     viewBox="0 0 24 24"
@@ -611,7 +612,7 @@ export default function Navbar() {
                 >
                   {/* Subhead: Services */}
                   <div>
-                    <h6 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Services</h6>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Services</p>
                     <div className="flex flex-col space-y-1.5 pl-1">
                       {glazedVitrified.map((item) => (
                         <Link
@@ -638,7 +639,7 @@ export default function Navbar() {
 
                   {/* Subhead: Spaces */}
                   <div className="pt-1">
-                    <h6 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Design by Space</h6>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">Design by Space</p>
                     <div className="flex flex-col space-y-1.5 pl-1">
                       {shopBySpace.map((item) => (
                         <Link
@@ -656,28 +657,28 @@ export default function Navbar() {
               </div>
 
               <Link
-                href="/dealers"
+                href="/projects"
                 onClick={closeDrawer}
-                className={`text-base font-semibold transition-colors ${isActive("/dealers") ? "text-[#C9A84C]" : "text-gray-800"
+                className={`text-base font-semibold transition-colors ${isActive("/projects") ? "text-[#C9A84C]" : "text-gray-800"
                   }`}
               >
-                Dealer Locator
+                Projects
               </Link>
               <Link
-                href="/news"
+                href="/gallery"
                 onClick={closeDrawer}
-                className={`text-base font-semibold transition-colors ${isActive("/news") ? "text-[#C9A84C]" : "text-gray-800"
+                className={`text-base font-semibold transition-colors ${isActive("/gallery") ? "text-[#C9A84C]" : "text-gray-800"
                   }`}
               >
-                News &amp; Updates
+                Gallery
               </Link>
               <Link
-                href="/certifications"
+                href="/design-guides"
                 onClick={closeDrawer}
-                className={`text-base font-semibold transition-colors ${isActive("/certifications") ? "text-[#C9A84C]" : "text-gray-800"
+                className={`text-base font-semibold transition-colors ${isActive("/design-guides") ? "text-[#C9A84C]" : "text-gray-800"
                   }`}
               >
-                Certifications
+                Guides
               </Link>
               <Link
                 href="/contact"
@@ -685,7 +686,7 @@ export default function Navbar() {
                 className={`text-base font-semibold transition-colors ${isActive("/contact") ? "text-[#C9A84C]" : "text-gray-800"
                   }`}
               >
-                Contact Us
+                Contact
               </Link>
             </nav>
           </div>
@@ -694,13 +695,13 @@ export default function Navbar() {
           <div className="p-5 border-t border-gray-100 bg-[#f8f9fa] space-y-4">
 
 
-            {/* Careers Link */}
+            {/* Call 984-0801600 Link */}
             <Link
-              href="/careers"
+              href="tel:+9779840801600"
               onClick={closeDrawer}
               className="w-full py-3 bg-[#1a1614] hover:bg-black text-white rounded-lg flex items-center justify-center text-xs font-bold uppercase tracking-widest transition-all duration-300"
             >
-              Careers
+              Call 984-0801600
             </Link>
           </div>
         </div>

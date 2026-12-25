@@ -9,37 +9,24 @@ import Services from "@/components/Services";
 import ProcessSection from "@/components/ProcessSection";
 import StatsTicker from "@/components/StatsTicker";
 import LocalSeoSection from "@/components/LocalSeoSection";
-import { createMetadata, homeFaqJsonLd, interiorDesignServiceJsonLd } from "./seo";
+import ArrivalPreloader from "@/components/ui/arrival-preloader";
+import { pages } from "./data/rewrite";
+import { createMetadata, siteConfig } from "./seo";
 
-export const metadata = createMetadata({
-  title: "Interior Design Company in Kathmandu, Nepal | Grow More Interior",
-  description:
-    "Grow More Interior is an interior design company in Kathmandu, Nepal for turnkey home interiors, office design, modular kitchens, wardrobes, lighting, and custom furniture.",
-  keywords: [
-    "interior design company in Kathmandu",
-    "interior design company in Nepal",
-    "best interior design company in Kathmandu",
-    "interior company in Nepal",
-    "luxury interior design Kathmandu",
-    "turnkey interiors Nepal",
-    "home renovation Kathmandu",
-    "modular kitchen Kathmandu",
-  ],
-});
+const home = pages["/"];
+export const metadata = createMetadata(home);
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(interiorDesignServiceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: home.faq?.map(([name, text]) => ({
+          "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+        })),
+      }) }} />
+      <ArrivalPreloader brand={siteConfig.name} location="Kathmandu, Nepal" />
       <Hero />
       <StatsTicker />
       <LocalSeoSection />

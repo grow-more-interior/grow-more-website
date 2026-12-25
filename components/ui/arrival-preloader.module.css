@@ -1,0 +1,89 @@
+.preloader {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 1.5rem;
+    background: #0e0c0a;
+    color: #fff;
+    text-align: center;
+    animation: reveal 2s both;
+  }
+
+  :global(body:has(:focus-visible)) .preloader {
+    display: none;
+  }
+
+  .image {
+    object-fit: cover;
+    animation: approach 2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #130e09a8, #0e0c0ae8);
+  }
+
+  .identity {
+    position: relative;
+    animation: arrive 650ms 100ms ease-out both;
+  }
+
+  .location {
+    color: #e3c773;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .brand {
+    margin-block: 0.55rem 1.4rem;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 1.05;
+  }
+
+  .line {
+    width: 3rem;
+    height: 1px;
+    margin-inline: auto;
+    background: #c9a84c;
+    animation: draw 900ms 200ms ease-out both;
+  }
+}
+
+@keyframes reveal {
+  0%, 65% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes approach {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

@@ -71,6 +71,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  position: relative;
   background-color: var(--background);
   scroll-behavior: smooth;
   -ms-overflow-style: none;  /* IE and Edge */

@@ -1,65 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
+
 import { TestimonialsColumn } from "./ui/testimonials-columns-1";
 import FadeIn from "./FadeIn";
 
 const testimonials = [
-  {
-    text: "Grow More Interior transcended our expectations. The attention to detail and dedication to bringing our vision to life resulted in a breathtaking home.",
-    image: "/user.jpg",
-    name: "Eleanor Richards",
-    role: "Homeowner, Villa Aurelia",
-  },
-  {
-    text: "Professional, innovative, and highly skilled. They transformed our commercial space into a luxury destination that our clients adore.",
-    image: "/reference/reference-studio-desk.jpg",
-    name: "James Anderson",
-    role: "CEO, The Noir Club",
-  },
-  {
-    text: "As an architect, I'm picky about my collaborators. Grow More's execution is flawless, blending artistic vision with structural precision.",
-    image: "/reference/reference-vintage-studio.jpg",
-    name: "Sophia Chen",
-    role: "Lead Architect",
-  },
-  {
-    text: "They managed our entire hotel renovation with zero friction. The resulting aesthetic has significantly boosted our guest satisfaction scores.",
-    image: "/user.jpg",
-    name: "Marcus Thorne",
-    role: "Hotel Director",
-  },
-  {
-    text: "Luxury is in the details, and Grow More Interior understands this better than anyone in the industry. Truly world-class craftsmanship.",
-    image: "/reference/reference-vintage-studio.jpg",
-    name: "Elena Vance",
-    role: "Real Estate Specialist",
-  },
-  {
-    text: "Modern, timeless, and surprisingly functional. They didn't just design my home; they elevated my entire lifestyle.",
-    image: "/reference/reference-studio-desk.jpg",
-    name: "David Miller",
-    role: "Penthouse Owner",
-  },
-  {
-    text: "The ambiance they created for our flagship restaurant is second to none. It's the talk of the town and has boosted our brand immensely.",
-    image: "/user.jpg",
-    name: "Sarah Jenkins",
-    role: "Hospitality Executive",
-  },
-  {
-    text: "Sustainable design that doesn't compromise on luxury. They found the perfect balance for our new coastal development.",
-    image: "/reference/reference-vintage-studio.jpg",
-    name: "Thomas Wright",
-    role: "Development Lead",
-  },
-  {
-    text: "Chic, bold, and exactly what we needed. They captured our fashion house's identity and translated it into a stunning physical space.",
-    image: "/reference/reference-studio-desk.jpg",
-    name: "Isabella Rossi",
-    role: "Creative Director",
-  },
-];
+  ["One team from design to handover", "Our designers, workshop and site supervisors work together. A single project coordinator is your contact throughout."],
+  ["Free 3D design", "You see your kitchen or room in 3D and can change it before anything is made."],
+  ["Materials you can check", "We name the brands we use, including Century and Namaste BWP plywood, Tera Wood WPC board and Hettich and Häfele hardware."],
+  ["Progress you can see", "You get photo and video updates on WhatsApp at every major stage, and site visits whenever you need them."],
+  ["Clear quotes", "Your quote lists what is included and what isn't, and VAT is included."],
+  ["Written warranty", "Structural warranty of 10–15 years depending on the materials, written into your agreement."],
+  ["Our workshop", "We make the furniture in our own workshop and install everything on site."],
+  ["Areas we serve", "We work across the Kathmandu Valley: Kathmandu, Lalitpur and Bhaktapur."],
+  ["After-sales support", "We hand over the finished space with care guidance and warranty details, and stay available for after-sales support."],
+].map(([name, text]) => ({ name, text, image: "/gm-logo.png", role: "Grow More Interior" }));
 
 const firstColumn = testimonials.slice(0, 3);
 const secondColumn = testimonials.slice(3, 6);
@@ -71,8 +26,8 @@ export default function TestimonialsSnippet() {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <FadeIn>
           <div className="text-center mb-16">
-            <p className="text-primary tracking-[0.3em] text-sm mb-4">Client Kind Words</p>
-            <h2 className="font-serif text-4xl md:text-5xl lg:text-7xl text-foreground font-normal">Testimonials</h2>
+            <p className="text-primary tracking-[0.3em] text-sm mb-4">Our approach</p>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-7xl text-foreground font-normal">Why families choose Grow More</h2>
           </div>
         </FadeIn>
 

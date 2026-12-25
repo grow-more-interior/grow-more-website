@@ -6,44 +6,9 @@ import { motion } from "framer-motion";
 import FadeIn from "./FadeIn";
 import { ArrowUpRight } from "lucide-react";
 
-const projects = [
-  {
-    id: 1,
-    title: "Penthouse Horizon",
-    category: "Residential",
-    location: "New York, NY",
-    image: "/hero_living_room.webp",
-    span: "lg:col-span-2 lg:row-span-2",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    id: 2,
-    title: "The Noir Club",
-    category: "Commercial",
-    location: "Chicago, IL",
-    image: "/bg/Grow More Interior Team Background.webp",
-    span: "lg:col-span-1",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    id: 3,
-    title: "Villa Aurelia",
-    category: "Luxury",
-    location: "Milan, Italy",
-    image: "/hero-bg.webp",
-    span: "lg:col-span-1",
-    aspect: "aspect-[4/3]",
-  },
-  {
-    id: 7,
-    title: "Celestial Office",
-    category: "Commercial",
-    location: "San Francisco, CA",
-    image: "/reference/reference-studio-desk.jpg",
-    span: "lg:col-span-3",
-    aspect: "aspect-[21/7]",
-  },
-];
+import { projects, projectLink } from "@/lib/projects";
+
+const spans = ["lg:col-span-2 lg:row-span-2", "lg:col-span-1", "lg:col-span-1", "lg:col-span-3"];
 
 export default function FeaturedProjects() {
   return (
@@ -59,15 +24,15 @@ export default function FeaturedProjects() {
                 className="font-serif text-foreground font-normal"
                 style={{ fontSize: "clamp(2rem, 5vw, 4rem)" }}
               >
-                Featured{" "}
-                <span className="text-gradient-gold">Works</span>
+                Recent{" "}
+                <span className="text-gradient-gold">projects</span>
               </h2>
             </div>
             <Link
               href="/projects"
               className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors tracking-widest text-xs uppercase border-b border-border hover:border-primary pb-1 font-light group"
             >
-              View All Projects
+              See all projects
               <ArrowUpRight
                 size={14}
                 className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -82,14 +47,14 @@ export default function FeaturedProjects() {
             {projects.map((project, i) => (
               <motion.div
                 key={project.id}
-                className={`${project.span} ${project.aspect} relative overflow-hidden group cursor-pointer`}
+                className={`${spans[i]} ${i === 3 ? "aspect-[21/7]" : "aspect-[4/3]"} relative overflow-hidden group cursor-pointer`}
                 whileHover={{ scale: 1.01 }}
                 transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
               >
-                <Link href={`/projects/${project.id}`} className="block w-full h-full">
+                <Link href={projectLink(project.id)} className="relative block w-full h-full">
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} design inspiration`}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 1024px) 100vw, 66vw"
@@ -101,7 +66,7 @@ export default function FeaturedProjects() {
                   {/* Info */}
                   <div className="absolute bottom-0 left-0 w-full p-6 md:p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     <p className="text-primary tracking-widest text-[10px] uppercase mb-1 font-medium">
-                      {project.category} · {project.location}
+                      Design inspiration
                     </p>
                     <h3 className="font-serif text-white font-normal" style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.8rem)" }}>
                       {project.title}

@@ -2,29 +2,23 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MessageCircle, Mail, ArrowUpRight } from "lucide-react";
+import { Instagram, Youtube, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Portfolio", href: "/projects" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-];
+  ["About", "/about"], ["Projects", "/projects"], ["Gallery", "/gallery"],
+  ["Guides", "/design-guides"], ["Materials We Use", "/material-standards"],
+  ["Studios", "/dealers"], ["Careers", "/careers"], ["Company details", "/certifications"], ["Contact", "/contact"],
+].map(([label, href]) => ({ label, href }));
 
 const services = [
-  "Interior Design",
-  "Turnkey Solutions",
-  "Space Planning",
-  "Custom Furniture",
-  "Commercial Design",
-  "Lighting Design",
+  ["Modular Kitchen", "/services/modular-kitchen"], ["Full Home Interior", "/services/home-interior"],
+  ["Wardrobes", "/services/wardrobes"], ["False Ceiling", "/services/false-ceiling"],
+  ["Office, Shop & Restaurant", "/services/office-fit-out"], ["Custom furniture", "/shop"], ["Design Styles", "/products"],
 ];
 
 const socials = [
-  { icon: MessageCircle, href: "https://wa.me/9779840801600", label: "WhatsApp" },
-  { icon: Mail, href: "mailto:info@growmoreinterior.com", label: "Email" },
+  { icon: Instagram, href: "https://www.instagram.com/growmoreinterior", label: "Instagram" },
+  { icon: Youtube, href: "https://youtu.be/vxCoqNvoD74", label: "YouTube project video" },
 ];
 
 export default function Footer() {
@@ -51,10 +45,16 @@ export default function Footer() {
                 className="h-12 w-auto object-contain bg-white p-1.5 rounded-md"
               />
             </div>
-            <p className="text-background/50 font-light leading-relaxed mb-8 max-w-xs text-sm">
-              Designing timeless and luxurious spaces that reflect your unique personality.
-              Elevating living through exceptional, bespoke design since 2012.
+            <p className="text-background/70 font-light leading-relaxed mb-8 max-w-xs text-sm">
+              Grow More Interior designs and builds home and commercial interiors in the Kathmandu Valley.
+              Our team has worked in interiors since 2012 and has completed more than 250 projects.
             </p>
+            <div className="mb-6 space-y-2 text-sm text-background/70">
+              <p>Uttar Dhoka, Durbar Marg, Kathmandu-2</p>
+              <p><a href="tel:+9779840801600">984-0801600</a> · <a href="https://wa.me/9779840801600">WhatsApp</a></p>
+              <p><a href="mailto:info@growmoreinterior.com">info@growmoreinterior.com</a></p>
+              <p>10:00 AM – 6:00 PM</p>
+            </div>
             {/* Socials */}
             <div className="flex gap-3">
               {socials.map(({ icon: Icon, href, label }) => (
@@ -75,9 +75,9 @@ export default function Footer() {
 
           {/* Nav */}
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-background/40 mb-6 font-medium">
-              Navigation
-            </h4>
+            <p className="text-xs uppercase tracking-[0.2em] text-background/40 mb-6 font-medium">
+              Company
+            </p>
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.label}>
@@ -98,13 +98,13 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-xs uppercase tracking-[0.2em] text-background/40 mb-6 font-medium">
+            <p className="text-xs uppercase tracking-[0.2em] text-background/40 mb-6 font-medium">
               Services
-            </h4>
+            </p>
             <ul className="space-y-3">
-              {services.map((svc) => (
+              {services.map(([svc, href]) => (
                 <li key={svc} className="text-background/60 font-light text-sm">
-                  {svc}
+                  <Link href={href}>{svc}</Link>
                 </li>
               ))}
             </ul>
@@ -112,21 +112,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-background/30 font-light">
-          <p>
-            © {new Date().getFullYear()} Grow More Interior. All rights reserved.
-          </p>
-          <p>
-            Crafted with care by{" "}
-            <a
-              href="https://aadii.design"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              Aadi Design Studio
-            </a>
-          </p>
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-background/60 font-light">
+          <p>© 2026 Grow More Interior Pvt. Ltd. · Reg. No. 282344/078/079 · PAN/VAT 610199783</p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-background/60 transition-colors">
               Privacy Policy

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/tracking";
 
-export default function EnquiryForm({ formId = "enquiry", onSuccess }: { formId?: "popup" | "enquiry"; onSuccess?: () => void }) {
+export default function EnquiryForm({ formId = "enquiry", onSuccess, service }: { service?: string; formId?: "popup" | "enquiry"; onSuccess?: () => void }) {
   const router = useRouter();
   const submitting = useRef(false);
   const [pending, setPending] = useState(false);
@@ -50,20 +50,24 @@ export default function EnquiryForm({ formId = "enquiry", onSuccess }: { formId?
         <input name="phone" type="tel" required autoComplete="tel" className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20" placeholder="+977..." />
       </label>
       <label className="grid gap-2 text-sm font-semibold text-[#1a1614]">
-        Email
-        <input name="email" maxLength={254} autoComplete="email" type="email" required className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20" placeholder="you@email.com" />
+        Email (optional)
+        <input name="email" maxLength={254} autoComplete="email" type="email" className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20" placeholder="you@email.com" />
       </label>
       <label className="grid gap-2 text-sm font-semibold text-[#1a1614]">
-        Space Type
-        <select name="space" className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20">
-          {["Living Room", "Bedroom", "Kitchen", "Bathroom", "Dining Room", "Corporate Office", "Retail Space", "Hospitality", "Outdoor Terrace", "Other"].map((space) => (
+        What do you need?
+        <select name="space" defaultValue={service || "Other"} className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20">
+          {["Modular kitchen", "Full home interior", "Wardrobe", "False ceiling", "Office or shop", "Other"].map((space) => (
             <option key={space}>{space}</option>
           ))}
         </select>
       </label>
+      <label className="grid gap-2 text-sm font-semibold text-[#1a1614]">
+        Location
+        <input name="location" required placeholder="Area, e.g. Baneshwor" className="rounded-md border border-gray-300 bg-white px-4 py-3 font-normal" />
+      </label>
       <label className="grid gap-2 text-sm font-semibold text-[#1a1614] sm:col-span-2">
-        Message
-        <textarea name="message" required maxLength={3000} className="min-h-32 rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20" placeholder="Tell us about your space and design goals..." />
+        Message (optional)
+        <textarea name="message" maxLength={3000} className="min-h-32 rounded-md border border-gray-300 bg-white px-4 py-3 font-normal outline-none focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/20" placeholder="Tell us about your space and design goals..." />
       </label>
       <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="sm:col-span-2">
@@ -86,13 +90,15 @@ export default function EnquiryForm({ formId = "enquiry", onSuccess }: { formId?
               `Name: ${details.get("name")}`,
               `Phone: ${details.get("phone")}`,
               `Email: ${details.get("email")}`,
-              `Space: ${details.get("space")}`,
+              `Service: ${details.get("space")}`,
+              `Location: ${details.get("location")}`,
               `Message: ${details.get("message") || "Please contact me about a consultation."}`,
             ].join("\n");
+            trackEvent("whatsapp_click", { contact_method: "whatsapp" });
             window.location.assign(`https://wa.me/9779840801600?text=${encodeURIComponent(message)}`);
           }}
-        >Send via WhatsApp</button>
-        <p className="mt-3 text-xs leading-6 text-gray-500">We use your details to respond to your enquiry. <Link href="/privacy-policy" className="underline">Read our privacy policy</Link>.</p>
+        >WhatsApp us</button>
+        <p className="mt-3 text-xs leading-6 text-gray-500">We only use your details to reply to your enquiry. <Link href="/privacy-policy" className="underline">Read our privacy policy</Link>.</p>
       </div>
     </form>
   );

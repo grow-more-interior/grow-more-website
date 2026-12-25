@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/hero-bg.webp"
-          alt="Luxury interior design company project in Kathmandu Nepal"
+          alt="Interior design inspiration"
           fill
           sizes="100vw"
           priority
@@ -23,27 +23,27 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-white">
         <div className="max-w-xl space-y-6 text-center md:text-left mx-auto md:mx-0">
           <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#C9A84C] bg-[#C9A84C]/10 px-3 py-1 rounded-full">
-            Interior Design Company in Kathmandu
+            Interior design and build, Kathmandu
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Interior Design Company <br />
-            <span className="text-[#C9A84C]">in Kathmandu, Nepal</span>
+            Interior design company <br />
+            <span className="text-[#C9A84C]">in Kathmandu</span>
           </h1>
           <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-md mx-auto md:mx-0">
-            Grow More Interior creates turnkey homes, offices, hotels, retail spaces, modular kitchens, wardrobes, lighting plans, and custom furniture across Nepal.
+            We design and build modular kitchens, wardrobes, false ceilings and complete home interiors, from the first 3D drawing to handover. One team, one point of contact, free 3D design.
           </p>
           <div className="pt-2 flex flex-wrap gap-4 justify-center md:justify-start">
             <a
-              href="/products"
+              href="tel:+9779840801600"
               className="px-6 py-3 bg-[#C9A84C] hover:bg-[#a8893c] text-gray-900 rounded-md text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-lg shadow-[#C9A84C]/20"
             >
-              Explore Interior Designs
+              Call 984-0801600
             </a>
             <a
-              href="/about"
+              href="/enquiry"
               className="px-6 py-3 border border-white/30 hover:border-white text-white rounded-md text-xs font-bold uppercase tracking-widest transition-all duration-300 backdrop-blur-sm"
             >
-              About Our Studio
+              Get a free quote
             </a>
           </div>
         </div>

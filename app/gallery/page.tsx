@@ -1,5 +1,6 @@
 "use client";
 
+import { pages } from "../data/rewrite";
 import { useState } from "react";
 import Image from "next/image";
 import CTASection from "@/components/CTASection";
@@ -10,49 +11,49 @@ const categories = ["All", "Living Room", "Bedroom", "Kitchen", "Bathroom", "Off
 
 const galleryImages = [
   {
-    src: "/hero-bg.webp",
+    src: "/interiors/warm.webp",
     category: "Living Room",
     title: "Modern Living Space",
   },
   {
-    src: "/hero_living_room.webp",
+    src: "/interiors/bedroom.webp",
     category: "Bedroom",
-    title: "Serene Master Suite",
+    title: "Bedroom design",
   },
   {
-    src: "/Grow More Interior Background.webp",
+    src: "/interiors/living-storage.webp",
     category: "Living Room",
-    title: "Penthouse Living",
+    title: "Living room storage",
   },
   {
-    src: "/bg/Grow More Interior Team Background.webp",
+    src: "/interiors/workspace.webp",
     category: "Office",
     title: "Executive Workspace",
   },
   {
-    src: "/bg/Grow More Interior Hero Background.webp",
+    src: "/interiors/kitchen-island.webp",
     category: "Kitchen",
-    title: "Chef's Kitchen",
+    title: "Kitchen design",
   },
   {
-    src: "/reference/reference-vintage-studio.jpg",
+    src: "/interiors/bedroom-light.webp",
     category: "Bedroom",
-    title: "Zen Retreat",
+    title: "Natural bedroom lighting",
   },
   {
-    src: "/bg/Grow More Interior Background.webp",
+    src: "/interiors/bathroom.webp",
     category: "Bathroom",
-    title: "Spa Sanctuary",
+    title: "Bathroom finishes",
   },
   {
-    src: "/bg/Pricing Card Background.png",
+    src: "/interiors/kitchen-detail.webp",
     category: "Kitchen",
-    title: "Minimalist Kitchen",
+    title: "Wood kitchen cabinets",
   },
   {
-    src: "/reference/reference-studio-desk.jpg",
+    src: "/interiors/textured.webp",
     category: "Living Room",
-    title: "Opulence Suite",
+    title: "Living room details",
   },
 ];
 
@@ -70,18 +71,17 @@ export default function Gallery() {
       <div className="max-w-7xl mx-auto px-6 mb-24">
         {/* Header */}
         <p className="text-primary tracking-[0.3em] text-xs uppercase mb-6 font-medium text-center">
-          Visual Journey
+          Design inspiration
         </p>
         <h1
           className="font-serif text-center mb-6 text-foreground font-normal"
           style={{ fontSize: "clamp(2.5rem, 7vw, 7rem)" }}
         >
-          Visual{" "}
-          <span className="text-gradient-gold">Inspiration</span>
+          Interior design{" "}
+          <span className="text-gradient-gold">gallery</span>
         </h1>
         <p className="text-muted-foreground text-center max-w-xl mx-auto font-light leading-relaxed mb-16">
-          A curated collection of our finest spaces - each image a testament to the artistry and
-          precision behind every project.
+          Explore interior design ideas. Tap a photo to see it in detail.
         </p>
 
         {/* Category Filters */}
@@ -142,14 +142,10 @@ export default function Gallery() {
         </motion.div>
 
         <section className="mt-20 grid gap-5 md:grid-cols-3">
-          {[
-            ["Living Room Ideas", "Explore TV walls, conversational seating, statement lighting, coffee table styling, layered textures, and storage-friendly layouts."],
-            ["Kitchen & Wardrobe Ideas", "Find modular kitchen inspiration, appliance zones, pantry planning, handle profiles, shutters, counters, and custom wardrobe storage."],
-            ["Office & Commercial Ideas", "Review workspace, reception, meeting room, retail display, and hospitality design directions built around brand and visitor experience."],
-          ].map(([title, copy]) => (
+          {pages["/gallery"].sections.map(({ title, body }) => (
             <article key={title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <h2 className="text-xl font-bold text-foreground">{title}</h2>
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">{copy}</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{body}</p>
             </article>
           ))}
         </section>
@@ -175,7 +171,7 @@ export default function Gallery() {
             >
               <Image
                 src={lightbox}
-                alt="Gallery preview"
+                alt={galleryImages.find(image => image.src === lightbox)?.title ?? "Interior design"}
                 width={1400}
                 height={900}
                 className="w-full h-auto object-contain max-h-[85vh] rounded-2xl"

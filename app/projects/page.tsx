@@ -1,5 +1,6 @@
 "use client";
 
+import { pages } from "../data/rewrite";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,9 +8,9 @@ import CTASection from "@/components/CTASection";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import { projects as allProjects } from "@/lib/projects";
+import { projects as allProjects, projectLink } from "@/lib/projects";
 
-const categories = ["All", "Residential", "Commercial", "Luxury"];
+const categories = ["All", "Kitchens", "Full homes", "Wardrobes", "Offices and shops"];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -30,12 +31,11 @@ export default function Projects() {
           className="font-serif text-center mb-6 text-foreground font-normal"
           style={{ fontSize: "clamp(2.5rem, 7vw, 7rem)" }}
         >
-          Selected{" "}
-          <span className="text-gradient-gold">Works</span>
+          Our{" "}
+          <span className="text-gradient-gold">projects</span>
         </h1>
         <p className="text-muted-foreground text-center max-w-xl mx-auto font-light leading-relaxed mb-16">
-          Explore our curated portfolio of luxury residential and commercial projects, each a
-          unique narrative of design excellence.
+          {pages["/projects"].intro}
         </p>
 
         {/* Category Filters */}
@@ -68,12 +68,12 @@ export default function Projects() {
                 transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
               >
                 <Link
-                  href={`/projects/${project.id}`}
+                  href={projectLink(project.id)}
                   className="group relative block aspect-[4/5] overflow-hidden rounded-2xl"
                 >
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} design inspiration`}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -83,7 +83,7 @@ export default function Projects() {
                   {/* Top tag */}
                   <div className="absolute top-4 left-4">
                     <span className="text-[10px] uppercase tracking-widest text-white/60 border border-white/20 rounded-full px-3 py-1">
-                      {project.year}
+                      {project.scope ? "Case study" : "Design ideas"}
                     </span>
                   </div>
 
@@ -97,7 +97,7 @@ export default function Projects() {
                   {/* Info */}
                   <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     <p className="text-primary tracking-widest text-[10px] uppercase mb-1.5 font-medium">
-                      {project.category} · {project.location}
+                      {project.scope ? "Design inspiration" : project.category}
                     </p>
                     <h3 className="font-serif text-white font-normal" style={{ fontSize: "clamp(1.1rem, 2vw, 1.5rem)" }}>
                       {project.title}
@@ -115,15 +115,15 @@ export default function Projects() {
               Portfolio Scope
             </p>
             <h2 className="text-foreground text-3xl md:text-4xl font-bold tracking-tight">
-              Residential, commercial, retail, and hospitality interiors with turnkey coordination.
+              What’s included in a full project
             </h2>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Home Interiors", "Luxury apartments, villas, penthouses, living rooms, kitchens, wardrobes, bedrooms, and custom furniture layouts."],
-              ["Commercial Spaces", "Corporate offices, reception areas, meeting rooms, retail display, restaurants, boutique stores, and hospitality ambience."],
-              ["Execution Details", "Civil coordination, electrical planning, false ceiling, lighting, modular installation, furniture production, and styling."],
-              ["Client Outcomes", "Better flow, premium finishes, practical storage, stronger brand presence, and a space that feels complete at handover."],
+              ["Full home interior", "Kitchen, wardrobes, TV unit, beds, false ceiling and lighting for 2BHK and 3BHK apartments and houses."],
+              ["Office, shop and restaurant", "Workstations, cabins, reception areas, retail display and café interiors."],
+              ["Workshop production", "Cabinets, wardrobes and furniture are made in our workshop while site work goes on."],
+              ["Handover", "We hand over the finished space with care guidance and warranty details."],
             ].map(([title, copy]) => (
               <article key={title} className="glass glass-gold p-6">
                 <h3 className="text-foreground text-lg font-bold">{title}</h3>

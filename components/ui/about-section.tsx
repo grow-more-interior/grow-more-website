@@ -95,7 +95,7 @@ export default function AboutSection3() {
             <div className="relative aspect-21/9 w-full overflow-hidden rounded-3xl border border-border/40 bg-muted">
               <Image
                 sizes="(max-width: 768px) 100vw, 60vw" src="/hero_living_room.webp"
-                alt="Grow More Interior Studio"
+                alt="Living room design inspiration"
                 fill
                 priority
                 className="object-cover transition-transform duration-1000 group-hover:scale-105"
@@ -115,11 +115,11 @@ export default function AboutSection3() {
             >
               <div className="flex items-center gap-3">
                 <span className="text-primary font-serif text-3xl font-normal">2012</span>
-                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Established</span>
+                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Team in interiors since</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-primary font-serif text-3xl font-normal">250+</span>
-                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Bespoke Projects</span>
+                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Projects completed</span>
               </div>
             </TimelineContent>
             
@@ -131,8 +131,8 @@ export default function AboutSection3() {
                 customVariants={revealVariants}
                 className="flex items-center gap-3"
               >
-                <span className="text-primary font-serif text-3xl font-normal">100%</span>
-                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Vision Clarity</span>
+                <span className="text-primary font-serif text-3xl font-normal">100+</span>
+                <span className="text-muted-foreground font-light tracking-widest text-[10px] sm:text-xs">Team members</span>
               </TimelineContent>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function AboutSection3() {
                   delay: 0.1,
                 }}
               >
-                Crafting Spaces That Echo Your Unique Identity.
+                About Grow More Interior
               </VerticalCutReveal>
             </h2>
 
@@ -166,10 +166,10 @@ export default function AboutSection3() {
               className="grid md:grid-cols-2 gap-12 text-muted-foreground font-light leading-relaxed text-base"
             >
               <p>
-                Founded on the belief that luxury is an experience, not just a label. We specialize in transforming residential and commercial properties into sanctuaries of high-end design, where every texture and line serves a purpose.
+                Our team has worked on interiors since 2012, and we registered as Grow More Interior Pvt. Ltd. in 2022.
               </p>
               <p>
-                Our philosophy blends contemporary minimalism with timeless opulence. By working closely with each client, we unveil the hidden potential of every room, creating interiors that are as functional as they are breathtaking.
+                Today we design the space, make the furniture in our own workshop, and manage every trade on site until handover.
               </p>
             </TimelineContent>
           </div>
@@ -182,7 +182,9 @@ export default function AboutSection3() {
               customVariants={revealVariants}
               className="text-primary font-serif text-3xl md:text-4xl font-normal mb-2"
             >
-              Aatharva Raj Gupta
+              <Image src="/user.jpg" alt="Atharva Raj Gupta" width={112} height={112}
+                className="mx-auto mb-4 h-28 w-28 rounded-full object-cover object-[center_20%] md:mr-0" />
+              Atharva Raj Gupta
             </TimelineContent>
             <TimelineContent
               as="div"
@@ -191,7 +193,7 @@ export default function AboutSection3() {
               customVariants={revealVariants}
               className="text-muted-foreground text-[10px] tracking-widest mb-10 font-light"
             >
-              Founder | Creative Director
+              Founder and civil engineer
             </TimelineContent>
 
             <TimelineContent
@@ -202,7 +204,7 @@ export default function AboutSection3() {
               className="mb-8"
             >
               <p className="text-foreground font-light text-lg leading-relaxed">
-                &quot;Luxury is found in the harmony between space and soul.&quot;
+                One team, one point of contact, free 3D design.
               </p>
             </TimelineContent>
 
@@ -211,10 +213,10 @@ export default function AboutSection3() {
               animationNum={15}
               timelineRef={heroRef}
               customVariants={revealVariants}
-              onClick={() => window.location.href = '/contact'}
+              onClick={() => window.location.href = '/enquiry'}
               className="bg-primary hover:bg-foreground hover:text-background text-black flex items-center gap-3 transition-all duration-500 px-8 py-4 rounded-full font-light tracking-widest text-xs shadow-xl shadow-primary/10 group active:scale-95 cursor-pointer"
             >
-              Let&apos;s Collaborate <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              Get a free quote <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </TimelineContent>
           </div>
         </div>
